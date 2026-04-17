@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ポモドーロタイマー</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+
+      <!-- モードタブ -->
+      <div class="mode-tabs" role="tablist" aria-label="タイマーモード">
+        <button
+          class="mode-tab active"
+          data-mode="work"
+          role="tab"
+          aria-selected="true"
+          aria-controls="timer-region"
+        >🍅 作業</button>
+        <button
+          class="mode-tab"
+          data-mode="break"
+          role="tab"
+          aria-selected="false"
+          aria-controls="timer-region"
+        >☕ 休憩</button>
+      </div>
+
+      <!-- タイマー -->
+      <div class="timer-wrap" id="timer-region" aria-live="polite" aria-atomic="true">
+        <p class="session-label" id="session-label">🍅 作業中</p>
+
+        <div class="circle-timer" aria-hidden="true">
+          <svg width="200" height="200" viewBox="0 0 200 200">
+            <circle class="circle-bg" cx="100" cy="100" r="90" />
+            <circle
+              class="circle-fg"
+              id="circle-fg"
+              cx="100"
+              cy="100"
+              r="90"
+              stroke-dasharray="565.49"
+              stroke-dashoffset="0"
+            />
+          </svg>
+          <span class="timer-text" id="timer-text">25:00</span>
+        </div>
+      </div>
+
+      <!-- コントロール -->
+      <div class="controls">
+        <button class="btn btn-primary" id="btn-start" aria-label="タイマーを開始">
+          スタート
+        </button>
+        <button class="btn btn-secondary" id="btn-reset" aria-label="タイマーをリセット">
+          リセット
+        </button>
+      </div>
+
+      <!-- セッションカウンター -->
+      <div class="session-count" aria-label="完了セッション数">
+        <span>セッション</span>
+        <div class="session-dots" id="session-dots" aria-hidden="true"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- 設定トグルボタン -->
+      <button
+        class="settings-toggle"
+        id="settings-toggle"
+        aria-expanded="false"
+        aria-controls="settings-panel"
+      >
+        <span>⚙️ 設定</span>
+        <span class="chevron" aria-hidden="true">▼</span>
+      </button>
+
+      <!-- 設定パネル -->
+      <div
+        class="settings-panel"
+        id="settings-panel"
+        role="region"
+        aria-label="タイマー設定"
+      >
+
+        <!-- 作業時間 -->
+        <div class="setting-group">
+          <label>作業時間（分）</label>
+          <div class="option-pills" role="group" aria-label="作業時間を選択">
+            <button class="pill" data-work="15" aria-pressed="false">15</button>
+            <button class="pill" data-work="25" aria-pressed="true">25</button>
+            <button class="pill" data-work="35" aria-pressed="false">35</button>
+            <button class="pill" data-work="45" aria-pressed="false">45</button>
+          </div>
+        </div>
+
+        <!-- 休憩時間 -->
+        <div class="setting-group">
+          <label>休憩時間（分）</label>
+          <div class="option-pills" role="group" aria-label="休憩時間を選択">
+            <button class="pill" data-break="5" aria-pressed="true">5</button>
+            <button class="pill" data-break="10" aria-pressed="false">10</button>
+            <button class="pill" data-break="15" aria-pressed="false">15</button>
+          </div>
+        </div>
+
+        <!-- テーマ -->
+        <div class="setting-group">
+          <label>テーマ</label>
+          <div class="theme-options" role="group" aria-label="テーマを選択">
+            <button class="theme-btn active" data-theme="light" aria-pressed="true">
+              ☀️ ライト
+            </button>
+            <button class="theme-btn" data-theme="dark" aria-pressed="false">
+              🌙 ダーク
+            </button>
+            <button class="theme-btn" data-theme="focus" aria-pressed="false">
+              🎯 フォーカス
+            </button>
+          </div>
+        </div>
+
+        <!-- サウンド設定 -->
+        <div class="setting-group">
+          <label>サウンド</label>
+          <div class="sound-options">
+
+            <div class="sound-row">
+              <span class="sound-label">▶ 開始音</span>
+              <label class="toggle" aria-label="開始音のON/OFF">
+                <input type="checkbox" id="toggle-start" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="sound-row">
+              <span class="sound-label">🔔 終了音</span>
+              <label class="toggle" aria-label="終了音のON/OFF">
+                <input type="checkbox" id="toggle-end" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="sound-row">
+              <span class="sound-label">🕐 Tick音（毎秒）</span>
+              <label class="toggle" aria-label="Tick音のON/OFF">
+                <input type="checkbox" id="toggle-tick" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+          </div>
+        </div>
+
+      </div><!-- /settings-panel -->
+
+    </div><!-- /card -->
+  </div><!-- /container -->
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
