@@ -25,3 +25,6 @@ Thumbs.db
 
 # Flask
 instance/
+
+# Pomodoro user data (runtime)
+1.pomodoro/user_data.json
