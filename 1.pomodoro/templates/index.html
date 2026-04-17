@@ -497,6 +497,8 @@ const toggleSound     = document.getElementById('toggle-sound');
 // ── SVG プログレスリングの設定 ──────────────────────────────
 const RADIUS = 95;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+const POMODOROS_PER_CYCLE = 4;   // 長休憩までの集中セッション数
+const DEFAULT_PARTICLE_COUNT = 120; // パーティクル初期生成数
 ringProgress.style.strokeDasharray = CIRCUMFERENCE;
 
 const SESSION_LABELS = { work: '集中セッション', short: '短い休憩', long: '長い休憩' };
@@ -616,7 +618,7 @@ function advanceSession() {
   if (STATE.mode === 'work') {
     // カウンターを増やして4回ごとに長休憩、それ以外は短休憩
     const next = STATE.completedWork + 1;
-    const isLongBreak = next >= 4;
+    const isLongBreak = next >= POMODOROS_PER_CYCLE;
     STATE.completedWork = isLongBreak ? 0 : next;
     setMode(isLongBreak ? 'long' : 'short');
   } else {
@@ -769,7 +771,7 @@ class Particle {
   }
 }
 
-function initParticles(count = 120) {
+function initParticles(count = DEFAULT_PARTICLE_COUNT) {
   particles = Array.from({ length: count }, () => new Particle());
 }
 
