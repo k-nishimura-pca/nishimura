@@ -290,8 +290,7 @@ def render_stats_charts(stats: dict) -> None:
     week_labels = []
     week_counts = []
     for w in range(6, -1, -1):
-        week_end = today - timedelta(days=today.weekday() + 7 * w)
-        week_start = week_end - timedelta(days=6)
+        week_start = today - timedelta(days=today.weekday() + 7 * w)
         count = sum(
             history_map.get((week_start + timedelta(days=d)).isoformat(), 0)
             for d in range(7)
@@ -435,8 +434,8 @@ def main() -> None:
         st.success(ss.notification)
         ss.notification = None
     if ss.new_badges:
+        st.balloons()
         for bid in ss.new_badges:
-            st.balloons()
             st.info(f"🏅 新バッジ獲得！ **{BADGES[bid]['name']}** — {BADGES[bid]['desc']}")
         ss.new_badges = []
 
@@ -529,17 +528,7 @@ def main() -> None:
         with btn_col3:
             if st.button("✅ 完了（テスト）", use_container_width=True, help="動作確認用: 即座にポモドーロを完了扱いにします"):
                 if ss.mode == "work":
-                    ss.running = False
-                    ss.elapsed = 0
-                    ss.start_time = None
-                    ss.pomodoro_count += 1
-                    xp_gained, new_badges = record_pomodoro_completion(ss.stats)
-                    ss.notification = f"✅ ポモドーロ完了！ +{xp_gained} XP 獲得！"
-                    ss.new_badges = new_badges
-                    if ss.pomodoro_count % POMODOROS_UNTIL_LONG_BREAK == 0:
-                        ss.mode = "long_break"
-                    else:
-                        ss.mode = "short_break"
+                    handle_timer_complete()
                     st.rerun()
 
         # タイマー実行中は自動リフレッシュ
