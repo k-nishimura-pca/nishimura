@@ -89,17 +89,23 @@ function applySettings() {
   // テーマ
   document.documentElement.setAttribute("data-theme", settings.theme);
   themeBtns.forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.theme === settings.theme);
+    const isActive = btn.dataset.theme === settings.theme;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-pressed", String(isActive));
   });
 
   // 作業時間ピル
   workPills.forEach(pill => {
-    pill.classList.toggle("active", Number(pill.dataset.work) === settings.workMinutes);
+    const isActive = Number(pill.dataset.work) === settings.workMinutes;
+    pill.classList.toggle("active", isActive);
+    pill.setAttribute("aria-pressed", String(isActive));
   });
 
   // 休憩時間ピル
   breakPills.forEach(pill => {
-    pill.classList.toggle("active", Number(pill.dataset.break) === settings.breakMinutes);
+    const isActive = Number(pill.dataset.break) === settings.breakMinutes;
+    pill.classList.toggle("active", isActive);
+    pill.setAttribute("aria-pressed", String(isActive));
   });
 
   // サウンドトグル
@@ -197,7 +203,7 @@ function handleTimerEnd() {
 
   if (!isBreak) {
     // 作業セッション完了
-    sessionCount = (sessionCount + 1) % 5; // 4セッションでリセット
+    sessionCount = (sessionCount + 1) % 4; // 4セッション完了後にカウントをリセット（0–3）
     renderSessionDots();
     isBreak = true;
     totalSeconds = settings.breakMinutes * 60;
@@ -219,8 +225,12 @@ function handleTimerEnd() {
 // ──────────────────────────────────────────
 modeTabs.forEach(tab => {
   tab.addEventListener("click", () => {
-    modeTabs.forEach(t => t.classList.remove("active"));
+    modeTabs.forEach(t => {
+      t.classList.remove("active");
+      t.setAttribute("aria-selected", "false");
+    });
     tab.classList.add("active");
+    tab.setAttribute("aria-selected", "true");
     clearInterval(tickInterval);
     isRunning = false;
     isBreak = tab.dataset.mode === "break";
@@ -262,8 +272,12 @@ settingsToggle.addEventListener("click", () => {
 // ──────────────────────────────────────────
 workPills.forEach(pill => {
   pill.addEventListener("click", () => {
-    workPills.forEach(p => p.classList.remove("active"));
+    workPills.forEach(p => {
+      p.classList.remove("active");
+      p.setAttribute("aria-pressed", "false");
+    });
     pill.classList.add("active");
+    pill.setAttribute("aria-pressed", "true");
     settings.workMinutes = Number(pill.dataset.work);
     saveSettings();
     if (!isRunning && !isBreak) resetTimer();
@@ -275,8 +289,12 @@ workPills.forEach(pill => {
 // ──────────────────────────────────────────
 breakPills.forEach(pill => {
   pill.addEventListener("click", () => {
-    breakPills.forEach(p => p.classList.remove("active"));
+    breakPills.forEach(p => {
+      p.classList.remove("active");
+      p.setAttribute("aria-pressed", "false");
+    });
     pill.classList.add("active");
+    pill.setAttribute("aria-pressed", "true");
     settings.breakMinutes = Number(pill.dataset.break);
     saveSettings();
     if (!isRunning && isBreak) {
@@ -295,8 +313,12 @@ themeBtns.forEach(btn => {
     settings.theme = btn.dataset.theme;
     saveSettings();
     document.documentElement.setAttribute("data-theme", settings.theme);
-    themeBtns.forEach(b => b.classList.remove("active"));
+    themeBtns.forEach(b => {
+      b.classList.remove("active");
+      b.setAttribute("aria-pressed", "false");
+    });
     btn.classList.add("active");
+    btn.setAttribute("aria-pressed", "true");
   });
 });
 
